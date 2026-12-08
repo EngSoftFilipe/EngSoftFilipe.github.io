@@ -13,6 +13,30 @@
     --mono: "JetBrains Mono", ui-monospace, monospace;
     --largura: 1080px;
     --raio: 14px;
+    --topo-fundo: rgba(20, 20, 20, 0.92);
+    --laranja-hover: #f5b25e;
+    --laranja-borda: #4a3a22;
+    --verde-borda: #23472b;
+    --texto-no-laranja: #1a1a1a;
+}
+
+/* Tema claro: só troca as variáveis, o resto do CSS continua igual */
+[data-tema="claro"] {
+    --fundo: #f6f7f9;
+    --superficie: #ffffff;
+    --superficie-2: #eef0f3;
+    --linha: #dde1e6;
+    --texto: #16181d;
+    --texto-suave: #545a66;
+    --laranja: #b8650a;
+    --verde: #1f8a3a;
+    --azul: #1f6fb8;
+    --vermelho: #d33a3f;
+    --topo-fundo: rgba(246, 247, 249, 0.92);
+    --laranja-hover: #9c5508;
+    --laranja-borda: #ecd3b0;
+    --verde-borda: #bfe3c8;
+    --texto-no-laranja: #ffffff;
 }
 
 * {
@@ -55,7 +79,7 @@ button:focus-visible {
     top: 16px;
     z-index: 100;
     background: var(--laranja);
-    color: #1a1a1a;
+    color: var(--texto-no-laranja);
     padding: 8px 14px;
     border-radius: 8px;
 }
@@ -65,7 +89,7 @@ button:focus-visible {
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgba(20, 20, 20, 0.92);
+    background: var(--topo-fundo);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--linha);
 }
@@ -90,7 +114,7 @@ button:focus-visible {
     font-family: var(--mono);
     font-weight: 700;
     font-size: 14px;
-    color: #1a1a1a;
+    color: var(--texto-no-laranja);
     background: var(--laranja);
     border-radius: 8px;
     padding: 4px 7px;
@@ -223,11 +247,11 @@ h3 {
 
 .botao.cheio {
     background: var(--laranja);
-    color: #1a1a1a;
+    color: var(--texto-no-laranja);
 }
 
 .botao.cheio:hover {
-    background: #f5b25e;
+    background: var(--laranja-hover);
 }
 
 .botao.vazado {
@@ -387,7 +411,7 @@ h3 {
 
 .projeto.destaque {
     grid-column: 1 / -1;
-    border-color: #4a3a22;
+    border-color: var(--laranja-borda);
 }
 
 .projeto.destaque h3 {
@@ -405,14 +429,14 @@ h3 {
     font-family: var(--mono);
     font-size: 12px;
     color: var(--laranja);
-    border: 1px solid #4a3a22;
+    border: 1px solid var(--laranja-borda);
     border-radius: 999px;
     padding: 3px 10px;
 }
 
 .em-construcao .selo {
     color: var(--verde);
-    border-color: #23472b;
+    border-color: var(--verde-borda);
 }
 
 .projeto p {
@@ -799,4 +823,155 @@ body {
     font-size: 15px;
     color: var(--laranja);
     margin: -8px 0 24px;
+}
+
+/* Controles do topo: idioma e tema */
+.controles {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 24px;
+}
+
+.idioma {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--linha);
+    border-radius: 999px;
+    padding: 5px 12px;
+}
+
+.idioma-icone {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: var(--texto-suave);
+    stroke-width: 1.8;
+    margin-right: 2px;
+}
+
+.idioma-opcao {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--texto-suave);
+    padding: 2px 2px;
+    transition: color 0.15s;
+}
+
+.idioma-opcao:hover {
+    color: var(--texto);
+}
+
+.idioma-opcao[aria-pressed="true"] {
+    color: var(--laranja);
+}
+
+.idioma-barra {
+    color: var(--linha);
+    font-family: var(--mono);
+    font-size: 13px;
+}
+
+.tema-botao {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--linha);
+    background: none;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: border-color 0.15s;
+}
+
+.tema-botao:hover {
+    border-color: var(--texto-suave);
+}
+
+.tema-botao svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: var(--texto);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* No escuro aparece a lua, no claro aparece o sol */
+.icone-sol,
+[data-tema="claro"] .icone-lua {
+    display: none;
+}
+
+[data-tema="claro"] .icone-sol {
+    display: block;
+}
+
+/* Tema claro: o card de código continua escuro, como num editor */
+[data-tema="claro"] .codigo {
+    --superficie: #1c1c1c;
+    --superficie-2: #222222;
+    --linha: #2e2e2e;
+    --texto: #ececec;
+    --texto-suave: #a3a3a3;
+    --laranja: #f0a03c;
+    --verde: #4cd964;
+    --azul: #4aa3e8;
+    --vermelho: #ff5a5f;
+}
+
+/* Tema claro: o logo do GitHub já é preto, não precisa inverter */
+[data-tema="claro"] .faixa .trilho img.logo-claro {
+    filter: none;
+}
+
+/* Troca de tema suave */
+@media (prefers-reduced-motion: no-preference) {
+    body,
+    .topo,
+    .faixa {
+        transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+    }
+}
+
+/* Topo no celular: controles menores e nome escondido em telas bem estreitas */
+@media (max-width: 720px) {
+    .controles {
+        margin-left: auto;
+        margin-right: 10px;
+        gap: 8px;
+    }
+
+    .idioma {
+        padding: 4px 10px;
+    }
+}
+
+@media (max-width: 420px) {
+    .marca-nome {
+        display: none;
+    }
+}
+
+/* Ordem no topo: marca | menu | controles | botão do celular */
+.marca {
+    margin-right: auto;
+}
+
+.menu {
+    order: 2;
+}
+
+.controles {
+    order: 3;
+}
+
+.menu-botao {
+    order: 4;
 }

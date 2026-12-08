@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="sem-js">
+<html lang="pt-BR" class="sem-js" data-tema="escuro">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Filipe Gabriel | Desenvolvedor Back-end Java</title>
+    <title data-i18n="meta.titulo">Filipe Gabriel | Desenvolvedor Back-end Java</title>
     <meta name="description" content="Portfólio de Filipe Gabriel, desenvolvedor back-end Java com Spring Boot, APIs REST e SQL.">
     <link rel="icon" type="image/svg+xml" href="./favicon/favicon.svg">
     <link rel="icon" href="./favicon/favicon.ico" sizes="any">
@@ -11,29 +11,56 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/style.css?v=3">
+    <!-- Aplica o tema salvo antes de desenhar a página, para não piscar -->
+    <script>
+        try {
+            const temaSalvo = localStorage.getItem("tema");
+            if (temaSalvo) document.documentElement.dataset.tema = temaSalvo;
+        } catch (e) {}
+    </script>
 </head>
 <body>
-    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <a class="pular" href="#conteudo" data-i18n="pular">Pular para o conteúdo</a>
 
     <div class="progresso" aria-hidden="true"></div>
 
     <header class="topo">
         <div class="topo-interno">
-            <a class="marca" href="#inicio" aria-label="Início">
+            <a class="marca" href="#inicio" aria-label="Início" data-i18n-aria="aria.inicio">
                 <span class="marca-sigla">FG</span>
                 <span class="marca-nome">Filipe Gabriel</span>
             </a>
-            <button class="menu-botao" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+            <div class="controles">
+                <div class="idioma" role="group" aria-label="Idioma">
+                    <svg class="idioma-icone" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>
+                    </svg>
+                    <button class="idioma-opcao" data-idioma="pt" aria-pressed="true">PT</button>
+                    <span class="idioma-barra" aria-hidden="true">/</span>
+                    <button class="idioma-opcao" data-idioma="en" aria-pressed="false">EN</button>
+                </div>
+                <button class="tema-botao" aria-label="Ativar tema claro">
+                    <svg class="icone-lua" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>
+                    </svg>
+                    <svg class="icone-sol" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+                    </svg>
+                </button>
+            </div>
+            <button class="menu-botao" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu" data-i18n-aria="aria.abrirMenu">
                 <span></span><span></span>
             </button>
-            <nav id="menu" class="menu" aria-label="Seções">
-                <a href="#sobre">Sobre</a>
-                <a href="#stack">Stack</a>
-                <a href="#trajetoria">Trajetória</a>
-                <a href="#projetos">Projetos</a>
-                <a href="#certificacoes">Certificações</a>
-                <a href="#contato">Contato</a>
+            <nav id="menu" class="menu" aria-label="Seções" data-i18n-aria="aria.secoes">
+                <a href="#sobre" data-i18n="menu.sobre">Sobre</a>
+                <a href="#stack" data-i18n="menu.stack">Stack</a>
+                <a href="#trajetoria" data-i18n="menu.trajetoria">Trajetória</a>
+                <a href="#projetos" data-i18n="menu.projetos">Projetos</a>
+                <a href="#certificacoes" data-i18n="menu.certificacoes">Certificações</a>
+                <a href="#contato" data-i18n="menu.contato">Contato</a>
             </nav>
         </div>
     </header>
@@ -43,25 +70,25 @@
         <!-- Início -->
         <section id="inicio" class="hero">
             <div class="hero-texto">
-                <p class="rotulo">// desenvolvedor back-end Java</p>
-                <h1>"Entender o porquê antes de escrever código."</h1>
+                <p class="rotulo" data-i18n="hero.rotulo">// desenvolvedor back-end Java</p>
+                <h1 data-i18n="hero.titulo">"Entender o porquê antes de escrever código."</h1>
                 <p class="assinatura">&mdash; Filipe Gabriel</p>
-                <p class="hero-intro">
+                <p class="hero-intro" data-i18n="hero.intro">
                     Meu nome é Filipe, sou estudante de Engenharia de Software. Construo APIs REST com Java e Spring Boot,
                     com regras de negócio claras, testes unitários com JUnit, banco versionado com Flyway e erros que respondem com o status certo.
                 </p>
                 <div class="hero-acoes">
-                    <a class="botao cheio" href="#projetos">Ver projetos</a>
-                    <a class="botao vazado" href="#contato">Entrar em contato</a>
+                    <a class="botao cheio" href="#projetos" data-i18n="hero.verProjetos">Ver projetos</a>
+                    <a class="botao vazado" href="#contato" data-i18n="hero.contato">Entrar em contato</a>
                 </div>
                 <ul class="hero-links">
                     <li><a href="https://github.com/EngSoftFilipe" target="_blank" rel="noopener noreferrer">GitHub</a></li>
                     <li><a href="https://www.linkedin.com/in/filipe-gabriel-8450a5294/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-                    <li><a href="./curriculo.pdf" target="_blank" rel="noopener noreferrer">Currículo (PDF)</a></li>
+                    <li><a href="./curriculo.pdf" target="_blank" rel="noopener noreferrer" data-i18n="hero.curriculo">Currículo (PDF)</a></li>
                 </ul>
             </div>
 
-            <figure class="codigo" aria-label="Trecho de código de um endpoint de cadastro">
+            <figure class="codigo" aria-label="Trecho de código de um endpoint de cadastro" data-i18n-aria="aria.codigo">
                 <div class="codigo-barra">
                     <span class="codigo-arquivo">BookController.java</span>
                 </div>
@@ -72,8 +99,8 @@
     <span class="c-kw">return</span> <span class="c-tipo">ResponseEntity</span>.<span class="c-met">created</span>(<span class="c-met">uriOf</span>(book)).<span class="c-met">build</span>();
 }
 
-<span class="c-com">// ISBN repetido?</span> <span class="c-ok">409</span> <span class="c-com">com mensagem clara,</span>
-<span class="c-com">// nunca um</span> <span class="c-erro">500</span> <span class="c-com">genérico.</span></code></pre>
+<span class="c-com" data-i18n="codigo.c1">// ISBN repetido?</span> <span class="c-ok">409</span> <span class="c-com" data-i18n="codigo.c2">com mensagem clara,</span>
+<span class="c-com" data-i18n="codigo.c3">// nunca um</span> <span class="c-erro">500</span> <span class="c-com" data-i18n="codigo.c4">genérico.</span></code></pre>
             </figure>
         </section>
 
@@ -114,15 +141,15 @@
 
         <!-- Sobre -->
         <section id="sobre" class="secao">
-            <p class="rotulo">// sobre</p>
-            <h2>Antes do código, eu já automatizava o que dava.</h2>
+            <p class="rotulo" data-i18n="sobre.rotulo">// sobre</p>
+            <h2 data-i18n="sobre.titulo">Antes do código, eu já automatizava o que dava.</h2>
             <div class="sobre-texto">
-                <p>
+                <p data-i18n="sobre.p1">
                     Trabalhando como repositor, criei por conta própria uma planilha para controlar a validade dos produtos.
                     Foi ali que percebi que gostava de resolver problemas com ferramentas, e não só de executar tarefas.
                     Hoje estudo Engenharia de Software e meu foco é o back-end com Java.
                 </p>
-                <p>
+                <p data-i18n="sobre.p2">
                     Registro tudo o que aprendo em anotações públicas no GitHub e escrevo sobre o que descubro no caminho,
                     inclusive os erros.
                 </p>
@@ -130,54 +157,54 @@
 
             <ul class="principios">
                 <li>
-                    <h3>Código que outra pessoa entende</h3>
-                    <p>Nomes claros, código em inglês e commits no padrão Conventional Commits.</p>
+                    <h3 data-i18n="sobre.h1">Código que outra pessoa entende</h3>
+                    <p data-i18n="sobre.t1">Nomes claros, código em inglês e commits no padrão Conventional Commits.</p>
                 </li>
                 <li>
-                    <h3>Cada camada com uma responsabilidade</h3>
-                    <p>Controller recebe, service decide, repository persiste e o handler traduz os erros.</p>
+                    <h3 data-i18n="sobre.h2">Cada camada com uma responsabilidade</h3>
+                    <p data-i18n="sobre.t2">Controller recebe, service decide, repository persiste e o handler traduz os erros.</p>
                 </li>
                 <li>
-                    <h3>Segurança desde o começo</h3>
-                    <p>DTOs contra mass assignment, credenciais fora do código e nada de vazar detalhes internos em erros.</p>
+                    <h3 data-i18n="sobre.h3">Segurança desde o começo</h3>
+                    <p data-i18n="sobre.t3">DTOs contra mass assignment, credenciais fora do código e nada de vazar detalhes internos em erros.</p>
                 </li>
             </ul>
         </section>
 
         <!-- Stack -->
         <section id="stack" class="secao">
-            <p class="rotulo">// stack</p>
-            <h2>As ferramentas que uso no dia a dia.</h2>
+            <p class="rotulo" data-i18n="stack.rotulo">// stack</p>
+            <h2 data-i18n="stack.titulo">As ferramentas que uso no dia a dia.</h2>
             <dl class="stack">
                 <div class="stack-linha">
-                    <dt>Back-end</dt>
+                    <dt data-i18n="stack.backend">Back-end</dt>
                     <dd>
                         <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Spring Data JPA</span>
-                        <span class="tag">Hibernate</span><span class="tag">APIs REST</span><span class="tag">Lombok</span>
+                        <span class="tag">Hibernate</span><span class="tag" data-i18n="stack.apis">APIs REST</span><span class="tag">Lombok</span>
                     </dd>
                 </div>
                 <div class="stack-linha">
-                    <dt>Banco de dados</dt>
+                    <dt data-i18n="stack.banco">Banco de dados</dt>
                     <dd>
                         <span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">MongoDB</span>
                         <span class="tag">H2</span><span class="tag">Flyway</span>
                     </dd>
                 </div>
                 <div class="stack-linha">
-                    <dt>Testes e qualidade</dt>
+                    <dt data-i18n="stack.testes">Testes e qualidade</dt>
                     <dd>
                         <span class="tag">JUnit 5</span><span class="tag">SOLID</span><span class="tag">MVC</span>
                     </dd>
                 </div>
                 <div class="stack-linha">
-                    <dt>Infra e ferramentas</dt>
+                    <dt data-i18n="stack.infra">Infra e ferramentas</dt>
                     <dd>
                         <span class="tag">Docker</span><span class="tag">Docker Compose</span><span class="tag">Git</span>
                         <span class="tag">GitHub</span><span class="tag">Maven</span><span class="tag">IntelliJ IDEA</span>
                     </dd>
                 </div>
                 <div class="stack-linha">
-                    <dt>Front-end</dt>
+                    <dt data-i18n="stack.frontend">Front-end</dt>
                     <dd>
                         <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
                     </dd>
@@ -187,31 +214,31 @@
 
         <!-- Trajetória -->
         <section id="trajetoria" class="secao">
-            <p class="rotulo">// trajetória</p>
-            <h2>De onde eu venho.</h2>
+            <p class="rotulo" data-i18n="traj.rotulo">// trajetória</p>
+            <h2 data-i18n="traj.titulo">Minha carreira profissional.</h2>
             <ol class="linha-tempo">
                 <li>
-                    <span class="quando">2025 – hoje</span>
+                    <span class="quando" data-i18n="traj.q1">2025 – hoje</span>
                     <div>
-                        <h3>Engenharia de Software</h3>
+                        <h3 data-i18n="traj.h1">Engenharia de Software</h3>
                         <p class="onde">Estácio (EAD)</p>
-                        <p>Cursando o 4º de 8 períodos, com conclusão prevista para 2028.</p>
+                        <p data-i18n="traj.t1">Cursando o 4º de 8 períodos, com conclusão prevista para 2028.</p>
                     </div>
                 </li>
                 <li>
                     <span class="quando">04/2025 – 08/2026</span>
                     <div>
-                        <h3>Operador de Máquina Jr. / Conferente</h3>
+                        <h3 data-i18n="traj.h2">Operador de Máquina Jr. / Conferente</h3>
                         <p class="onde">Zagonel</p>
-                        <p>Conferência de mais de 50 paletes por turno e planilhas de controle de cargas para apoiar o registro das saídas.</p>
+                        <p data-i18n="traj.t2">Conferência de mais de 50 paletes por turno e planilhas de controle de cargas para apoiar o registro das saídas.</p>
                     </div>
                 </li>
                 <li>
                     <span class="quando">05/2024 – 12/2024</span>
                     <div>
-                        <h3>Repositor</h3>
+                        <h3 data-i18n="traj.h3">Repositor</h3>
                         <p class="onde">Mateus Supermercados</p>
-                        <p>Responsável pela seção de bebidas. Automatizei, por iniciativa própria, o controle de validade dos produtos em uma planilha.</p>
+                        <p data-i18n="traj.t3">Responsável pela seção de bebidas. Automatizei, por iniciativa própria, o controle de validade dos produtos em uma planilha.</p>
                     </div>
                 </li>
             </ol>
@@ -219,16 +246,16 @@
 
         <!-- Projetos -->
         <section id="projetos" class="secao">
-            <p class="rotulo">// projetos</p>
-            <h2>O que já construí.</h2>
+            <p class="rotulo" data-i18n="proj.rotulo">// projetos</p>
+            <h2 data-i18n="proj.titulo">O que já construí.</h2>
 
             <div class="projetos">
                 <article class="projeto destaque">
                     <div class="projeto-cabecalho">
-                        <h3>API de Biblioteca</h3>
-                        <span class="selo">Projeto de curso</span>
+                        <h3 data-i18n="proj.biblioteca">API de Biblioteca</h3>
+                        <span class="selo" data-i18n="proj.selo">Projeto de curso</span>
                     </div>
-                    <p>
+                    <p data-i18n="proj.bibliotecaTexto">
                         API REST de autores e livros com DTOs, filtros de busca e relacionamento entre entidades.
                         Regras de negócio com exceções personalizadas, handler global que traduz cada erro para o status certo
                         (404, 409, 422) e banco versionado com Flyway rodando em Docker Compose.
@@ -237,45 +264,45 @@
                         <li>Java</li><li>Spring Boot 4</li><li>Spring Data JPA</li><li>PostgreSQL</li>
                         <li>Flyway</li><li>Docker Compose</li><li>JUnit 5</li><li>MVC</li>
                     </ul>
-                    <a class="projeto-link" href="https://github.com/EngSoftFilipe/spring-data-jpa" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
+                    <a class="projeto-link" href="https://github.com/EngSoftFilipe/spring-data-jpa" target="_blank" rel="noopener noreferrer" data-i18n="proj.verGithub">Ver no GitHub</a>
                 </article>
 
                 <article class="projeto">
                     <div class="projeto-cabecalho">
                         <h3>Products API</h3>
-                        <span class="selo">Projeto de curso</span>
+                        <span class="selo" data-i18n="proj.selo">Projeto de curso</span>
                     </div>
-                    <p>
+                    <p data-i18n="proj.productsTexto">
                         CRUD de produtos com busca por nome, status HTTP adequados e testes de integração
                         cobrindo todas as operações. Credenciais do banco fora do controle de versão.
                     </p>
                     <ul class="tags">
                         <li>Java</li><li>Spring Boot 4</li><li>H2</li><li>JUnit 5</li><li>MVC</li>
                     </ul>
-                    <a class="projeto-link" href="https://github.com/EngSoftFilipe/products-api" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
+                    <a class="projeto-link" href="https://github.com/EngSoftFilipe/products-api" target="_blank" rel="noopener noreferrer" data-i18n="proj.verGithub">Ver no GitHub</a>
                 </article>
 
                 <article class="projeto">
                     <div class="projeto-cabecalho">
-                        <h3>Campo Minado</h3>
-                        <span class="selo">Projeto de curso</span>
+                        <h3 data-i18n="proj.campo">Campo Minado</h3>
+                        <span class="selo" data-i18n="proj.selo">Projeto de curso</span>
                     </div>
-                    <p>
+                    <p data-i18n="proj.campoTexto">
                         Jogo no terminal organizado em MVC, com exceções personalizadas, Stream API, lambdas
                         e testes unitários.
                     </p>
                     <ul class="tags">
                         <li>Java</li><li>Maven</li><li>JUnit 5</li><li>MVC</li>
                     </ul>
-                    <a class="projeto-link" href="https://github.com/EngSoftFilipe/campo-minado" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
+                    <a class="projeto-link" href="https://github.com/EngSoftFilipe/campo-minado" target="_blank" rel="noopener noreferrer" data-i18n="proj.verGithub">Ver no GitHub</a>
                 </article>
 
                 <article class="projeto em-construcao">
                     <div class="projeto-cabecalho">
                         <h3>Study Record</h3>
-                        <span class="selo">Em construção</span>
+                        <span class="selo" data-i18n="proj.construcao">Em construção</span>
                     </div>
-                    <p>
+                    <p data-i18n="proj.studyTexto">
                         App para registrar sessões de estudo e ver o fechamento do mês. Projeto pessoal, feito do zero:
                         contrato de API primeiro, uma branch e um pull request por funcionalidade.
                     </p>
@@ -288,44 +315,44 @@
 
         <!-- Certificações -->
         <section id="certificacoes" class="secao">
-            <p class="rotulo">// certificações</p>
-            <h2>Cursos concluídos.</h2>
+            <p class="rotulo" data-i18n="cert.rotulo">// certificações</p>
+            <h2 data-i18n="cert.titulo">Cursos concluídos.</h2>
             <ul class="certificados">
                 <li>
                     <div>
                         <h3>Java COMPLETO: Do Zero ao Profissional + Projetos</h3>
-                        <p class="onde">Cod3r, na Udemy. 77 horas, concluído em outubro de 2026.</p>
+                        <p class="onde" data-i18n="cert.c1">Cod3r, na Udemy. 77 horas, concluído em outubro de 2026.</p>
                     </div>
-                    <a href="http://ude.my/UC-1899362c-c3c8-4100-badc-c55fff8cde08" target="_blank" rel="noopener noreferrer">Ver credencial</a>
+                    <a href="http://ude.my/UC-1899362c-c3c8-4100-badc-c55fff8cde08" target="_blank" rel="noopener noreferrer" data-i18n="cert.ver">Ver credencial</a>
                 </li>
                 <li>
                     <div>
-                        <h3>Bootcamp Itaú: Java com Inteligência Artificial</h3>
-                        <p class="onde">Itaú e DIO. 45 horas, concluído em novembro de 2026.</p>
+                        <h3 data-i18n="cert.h2">Bootcamp Itaú: Java com Inteligência Artificial</h3>
+                        <p class="onde" data-i18n="cert.c2">Itaú e DIO. 45 horas, concluído em novembro de 2026.</p>
                     </div>
-                    <a href="https://hermes.dio.me/certificates/WWHSM4AR.pdf" target="_blank" rel="noopener noreferrer">Ver credencial</a>
+                    <a href="https://hermes.dio.me/certificates/WWHSM4AR.pdf" target="_blank" rel="noopener noreferrer" data-i18n="cert.ver">Ver credencial</a>
                 </li>
             </ul>
-            <p class="nota">Em andamento: Spring Boot Expert (JPA, REST, JWT, OAuth2, Docker e AWS).</p>
+            <p class="nota" data-i18n="cert.nota">Em andamento: Spring Boot Expert (JPA, REST, JWT, OAuth2, Docker e AWS).</p>
         </section>
 
         <!-- Contato -->
         <section id="contato" class="secao contato">
-            <p class="rotulo">// contato</p>
-            <h2>Quer conversar sobre Java, APIs ou algum projeto?</h2>
-            <p class="contato-intro">O jeito mais rápido é pelo LinkedIn. Todo o meu código está no GitHub.</p>
+            <p class="rotulo" data-i18n="contato.rotulo">// contato</p>
+            <h2 data-i18n="contato.titulo">Quer conversar sobre Java, APIs ou algum projeto?</h2>
+            <p class="contato-intro" data-i18n="contato.intro">O jeito mais rápido é pelo LinkedIn. Todo o meu código está no GitHub.</p>
             <div class="hero-acoes">
-                <a class="botao cheio" href="https://www.linkedin.com/in/filipe-gabriel-8450a5294/" target="_blank" rel="noopener noreferrer">Falar no LinkedIn</a>
-                <a class="botao vazado" href="https://github.com/EngSoftFilipe" target="_blank" rel="noopener noreferrer">Ver GitHub</a>
+                <a class="botao cheio" href="https://www.linkedin.com/in/filipe-gabriel-8450a5294/" target="_blank" rel="noopener noreferrer" data-i18n="contato.linkedin">Falar no LinkedIn</a>
+                <a class="botao vazado" href="https://github.com/EngSoftFilipe" target="_blank" rel="noopener noreferrer" data-i18n="contato.github">Ver GitHub</a>
             </div>
         </section>
     </main>
 
     <footer class="rodape">
-        <span>Filipe Gabriel, <span id="ano">2026</span>. Feito com HTML, CSS e JavaScript.</span>
-        <a href="#inicio">Voltar ao topo</a>
+        <span>Filipe Gabriel, <span id="ano">2026</span>. <span data-i18n="rodape.feito">Feito com HTML, CSS e JavaScript.</span></span>
+        <a href="#inicio" data-i18n="rodape.topo">Voltar ao topo</a>
     </footer>
 
-    <script src="./js/script.js"></script>
+    <script src="./js/script.js?v=3"></script>
 </body>
 </html>
