@@ -786,3 +786,17 @@ body {
         width: calc(50% - 10px);
     }
 }
+
+/* Barra de rolagem do card de código no tema escuro */
+.codigo pre {
+    scrollbar-width: thin;
+    scrollbar-color: var(--linha) transparent;
+}
+
+/* Assinatura abaixo da frase do topo */
+.assinatura {
+    font-family: var(--mono);
+    font-size: 15px;
+    color: var(--laranja);
+    margin: -8px 0 24px;
+}
