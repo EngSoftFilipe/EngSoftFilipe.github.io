@@ -35,15 +35,6 @@ EngSoftFilipe.github.io/
 └── favicon/
 ```
 
-## Como rodar localmente
-
-1. Clone o repositório:
-   ```
-   git clone https://github.com/EngSoftFilipe/EngSoftFilipe.github.io.git
-   ```
-2. Abra a pasta no VS Code.
-3. Clique com o botão direito no `index.html` e escolha **Open with Live Server**.
-
 ## Contato
 
 - [LinkedIn](https://www.linkedin.com/in/filipe-gabriel-8450a5294/)
