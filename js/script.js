@@ -184,6 +184,7 @@ const textos = { pt: {}, en: {
     "proj.titulo": "What I've built.",
     "proj.selo": "Course project",
     "proj.construcao": "In progress",
+    "proj.pessoal": "Personal project",
     "proj.verGithub": "View on GitHub",
     "proj.biblioteca": "Library API",
     "proj.bibliotecaTexto": "REST API for authors and books with DTOs, search filters and entity relationships. Business rules with custom exceptions, a global handler that maps each error to the right status (404, 409, 422) and a Flyway-versioned database running on Docker Compose.",
