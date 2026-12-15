@@ -196,6 +196,8 @@ const textos = { pt: {}, en: {
     "cert.c1": "Cod3r, on Udemy. 77 hours, completed in October 2026.",
     "cert.h2": "Itaú Bootcamp: Java with Artificial Intelligence",
     "cert.c2": "Itaú and DIO. 45 hours, completed in November 2026.",
+    "cert.h3": "Git and GitHub from basic to advanced",
+    "cert.c3": "Hora de Codar, on Udemy. 9.5 hours, completed in December 2026.",
     "cert.ver": "View credential",
     "cert.nota": "In progress: Spring Boot Expert (JPA, REST, JWT, OAuth2, Docker and AWS).",
     "contato.rotulo": "// contact",
